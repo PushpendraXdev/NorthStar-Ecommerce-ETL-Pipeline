@@ -1,0 +1,100 @@
+product_id,product_name,category,unit_cost,list_price,active_flag
+P2000,Product_001,Beauty,6574.46,7757.86,N
+P2001,Product_002,Books,6009.1,7090.74,Y
+P2002,Product_003,Beauty,3525.1,7576.38,Y
+P2003,Product_004,Home & Kitchen,1316.6,7081.18,Y
+P2004,Product_005,Books,220.14,11590.28,N
+P2005,Product_006,Sports,5799.97,6843.96,Y
+P2006,Product_007,Home & Kitchen,2778.39,3278.5,Y
+P2007,Product_008,Sports,4478.05,5284.1,Y
+P2008,Product_009,Electronics,4318.43,5095.75,Y
+P2009,Product_010,Sports,5497.21,10307.95,Y
+P2010,Product_011,Books,8438.36,9957.26,Y
+P2011,Product_012,Sports,4743.83,10850.61,Y
+P2012,Product_013,Beauty,1681.1,7940.26,Y
+P2013,Product_014,Home & Kitchen,3804.95,7685.14,Y
+P2014,Product_015,Sports,5532.97,6528.9,Y
+P2015,Product_016,Electronics,2028.36,2393.46,Y
+P2016,Product_017,Beauty,3720.29,4389.94,N
+P2017,Product_018,Electronics,-1.0,3474.07,Y
+P2018,Product_019,Fashion,4016.2,5601.57,Y
+P2019,Product_020,Books,6618.83,8364.72,Y
+P2020,Product_021,Fashion,722.9,5018.66,Y
+P2021,Product_022,Fashion,3813.81,9241.25,Y
+P2022,Product_023,Fashion,3804.52,11980.61,Y
+P2023,Product_024,Books,3901.96,10650.89,Y
+P2024,Product_025,Beauty,3289.34,4683.85,Y
+P2025,Product_026,Electronics,6561.37,7746.65,Y
+P2026,Product_027,Sports,7509.32,8861.0,N
+P2027,Product_028,Electronics,4074.78,4808.24,Y
+P2028,Product_029,Sports,4516.38,5329.33,Y
+P2029,Product_030,Fashion,1184.32,11327.22,Y
+P2030,Product_031,Sports,3294.8,12422.11,Y
+P2031,Product_032,Home & Kitchen,8018.46,9461.78,N
+P2032,Product_033,Beauty,778.39,3915.59,Y
+P2033,Product_034,Books,724.41,2921.42,Y
+P2034,Product_035,Home & Kitchen,6348.68,11142.58,Y
+P2035,Product_036,Fashion,7423.07,8759.22,Y
+P2036,Product_037,Sports,4563.15,5384.52,Y
+P2037,Product_038,Fashion,894.23,2781.8,Y
+P2038,Product_039,Fashion,7002.59,8263.06,Y
+P2039,Product_040,Sports,350.43,875.54,Y
+P2040,Product_041,Beauty,1425.61,9157.78,Y
+P2041,Product_042,Fashion,5090.28,6006.53,Y
+P2042,Product_043,Books,8051.67,9723.37,Y
+P2043,Product_044,Electronics,7721.49,9111.36,Y
+P2044,Product_045,Electronics,7818.57,9225.91,Y
+P2045,Product_046,,295.54,8118.62,Y
+P2046,Product_047,,4635.51,9664.86,Y
+P2047,Product_048,Home & Kitchen,110.7,7967.94,Y
+P2048,Product_049,Home & Kitchen,8002.37,9442.8,Y
+P2049,Product_050,Beauty,6455.38,7617.35,Y
+P2050,Product_051,Home & Kitchen,5240.41,6444.87,Y
+P2051,Product_052,Sports,1279.09,5734.42,Y
+P2052,Product_053,Beauty,2022.4,11498.01,Y
+P2053,Product_054,Fashion,2879.82,6979.92,Y
+P2054,Product_055,Fashion,591.79,698.31,Y
+P2055,Product_056,,2896.73,5264.35,Y
+P2056,Product_057,Home & Kitchen,-1.0,12255.51,Y
+P2057,Product_058,Beauty,7478.67,8824.83,Y
+P2058,Product_059,Electronics,2630.49,3103.98,Y
+P2059,Product_060,Fashion,3968.81,4835.66,Y
+P2060,Product_061,Books,8360.74,9865.67,Y
+P2061,Product_062,Books,7429.23,8766.49,Y
+P2062,Product_063,Electronics,8125.91,9588.57,Y
+P2063,Product_064,Books,4447.17,5247.66,Y
+P2064,Product_065,Home & Kitchen,2228.06,3930.91,Y
+P2065,Product_066,Home & Kitchen,1009.39,1191.08,N
+P2066,Product_067,Fashion,7016.41,8279.36,Y
+P2067,Product_068,Sports,1668.83,5427.44,Y
+P2068,Product_069,Beauty,3158.52,5694.54,Y
+P2069,Product_070,Beauty,8058.2,9508.68,Y
+P2070,Product_071,Home & Kitchen,7123.03,8405.18,Y
+P2071,Product_072,Books,3387.2,6914.03,Y
+P2072,Product_073,Books,5535.6,6532.01,Y
+P2073,Product_074,,4979.57,5875.89,Y
+P2074,Product_075,Fashion,4177.62,8646.74,Y
+P2075,Product_076,Electronics,1546.53,10891.2,N
+P2076,Product_077,Electronics,6417.64,7572.82,N
+P2077,Product_078,Fashion,591.4,5972.38,Y
+P2078,Product_079,Beauty,4515.17,5797.87,Y
+P2079,Product_080,Beauty,4272.37,5041.4,Y
+P2080,Product_081,Beauty,3435.93,11498.96,Y
+P2081,Product_082,Books,5558.99,7794.02,Y
+P2082,Product_083,Sports,-1.0,8353.3,Y
+P2083,Product_084,Home & Kitchen,4312.99,11888.91,N
+P2084,Product_085,Home & Kitchen,5074.98,5988.48,Y
+P2085,Product_086,Books,4713.92,12426.15,Y
+P2086,Product_087,Electronics,1453.77,11150.48,Y
+P2087,Product_088,Sports,8457.99,9980.43,N
+P2088,Product_089,Beauty,724.63,5571.44,N
+P2089,Product_090,Electronics,732.58,8154.43,Y
+P2090,Product_091,Fashion,5259.99,8945.86,Y
+P2091,Product_092,Home & Kitchen,4511.22,10025.75,N
+P2092,Product_093,Beauty,6929.4,11807.38,Y
+P2093,Product_094,Home & Kitchen,1789.99,2969.3,Y
+P2094,Product_095,Sports,7833.82,9243.91,Y
+P2029,Product_030,Fashion,1184.32,11327.22,Y
+P2093,Product_094,Home & Kitchen,1789.99,2969.3,Y
+P2046,Product_047,,4635.51,9664.86,Y
+P2003,Product_004,Home & Kitchen,1316.6,7081.18,Y
