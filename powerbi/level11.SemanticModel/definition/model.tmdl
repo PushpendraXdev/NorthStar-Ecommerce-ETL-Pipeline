@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["customer_analysis","delivery_analysis","payment_analysis","product_performance","returns_analysis","sales_analysis","unmatched_product_analysis"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table customer_analysis
+ref table DateTableTemplate_48c37d42-7ac9-420d-9a6a-505b28d2aff5
+ref table LocalDateTable_d2f77012-324a-4104-a7c1-3362e8e0f889
+ref table LocalDateTable_508ab6f6-f9ef-43d9-a0bb-ade0c9449fb7
+ref table LocalDateTable_9ad89c60-7f37-4a37-8083-7ae203dbbdfd
+ref table delivery_analysis
+ref table payment_analysis
+ref table product_performance
+ref table returns_analysis
+ref table sales_analysis
+ref table LocalDateTable_832ace6f-301e-4b34-ae4a-540d3cff6c55
+ref table unmatched_product_analysis
+
+ref cultureInfo en-US

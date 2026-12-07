@@ -1,0 +1,163 @@
+table product_performance
+	lineageTag: 37ce7798-7cc3-46dc-a805-9d278cd599d5
+
+	column product_id
+		dataType: string
+		lineageTag: a5f22b26-3ab9-490d-819c-0e0f471d82f3
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: af02e7fa-6445-43e4-81a5-0fbcdc652e38
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c066def3-5355-4dda-b524-42c2e40b62a0
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 5f669e91-6adf-4e71-98c0-a2f5358a47eb
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column list_price
+		dataType: double
+		lineageTag: 0aa94f85-0a65-44ef-bf55-451f5304e641
+		summarizeBy: none
+		sourceColumn: list_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active_flag
+		dataType: string
+		lineageTag: b53aa7b1-f1ac-417d-8d43-3d4d6920a8c5
+		summarizeBy: none
+		sourceColumn: active_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 90c52311-c992-4d69-ba51-82be6a2d15f3
+		summarizeBy: none
+		sourceColumn: distinct_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_quantity_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cc34d50-de50-4b5d-8959-9d9894f49dfd
+		summarizeBy: none
+		sourceColumn: total_quantity_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_revenue
+		dataType: double
+		lineageTag: 402113eb-9454-49cb-a887-51782e885942
+		summarizeBy: none
+		sourceColumn: gross_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_discount_given
+		dataType: double
+		lineageTag: 923fb0cd-3126-4005-aa73-318d1b2ede9f
+		summarizeBy: none
+		sourceColumn: total_discount_given
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_revenue
+		dataType: double
+		lineageTag: c9c0e213-eb28-470f-bb3b-c3d42bdbdee8
+		summarizeBy: none
+		sourceColumn: net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column missing_cost_lines
+		dataType: int64
+		formatString: 0
+		lineageTag: 61cdace8-de34-481a-a029-c932c0373b8f
+		summarizeBy: none
+		sourceColumn: missing_cost_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_cogs
+		dataType: double
+		lineageTag: 3cbdf936-56f5-4d5c-a5de-8e9fe3c9e63a
+		summarizeBy: none
+		sourceColumn: total_cogs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_profit
+		dataType: double
+		lineageTag: a9c1d61f-4711-411e-827e-dc6dc30d1f80
+		summarizeBy: none
+		sourceColumn: gross_profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit_margin_pct
+		dataType: double
+		lineageTag: daf7c2ee-25bd-4de1-ae32-5798a2a3a96f
+		summarizeBy: none
+		sourceColumn: profit_margin_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_data_complete
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0cad68a4-7da6-40e6-9c47-749bfa2e29c2
+		summarizeBy: none
+		sourceColumn: cost_data_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	partition product_performance = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("awsregion=ap-south-1;s3outputlocation=s3://northstar-ecommerce-etl-pipeline/athena-results/;dsn=Amazon Athena", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "northstar_ecommerce", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "product_performance", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table

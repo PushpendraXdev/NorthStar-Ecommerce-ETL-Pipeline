@@ -1,11 +1,19 @@
-@'
+# ETL outputs
 output/
+
+# Power BI Project (PBIP) local settings and data cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+
+# Python / PySpark
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# IDE / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-'@ | Set-Content -Encoding ascii .gitignore

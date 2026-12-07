@@ -1,0 +1,205 @@
+table customer_analysis
+	lineageTag: 1e8fbadd-7268-4e73-9c90-2233fc57ea54
+
+	column customer_id
+		dataType: string
+		lineageTag: 2da0e2fe-b049-4a3c-9198-558c2411fa04
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: b21f4d3e-d9ed-4b5b-98c1-b719fd07e178
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 9dbe9b5c-caed-43c3-9df4-4d652e3ccd31
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7b1b9224-d6e7-41cc-9e59-d2960edb0ecf
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		variation Variation
+			isDefault
+			relationship: 9611076a-e527-4e50-8440-8182d5e08316
+			defaultHierarchy: LocalDateTable_d2f77012-324a-4104-a7c1-3362e8e0f889.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column city
+		dataType: string
+		lineageTag: 48294e31-033b-44b3-951b-e64b77c5d00e
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 6c449fe7-9073-46fb-a655-de21c3f203d3
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: bf7d3666-db25-4329-b3f6-ea7658d9dc5f
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders_placed
+		dataType: int64
+		formatString: 0
+		lineageTag: 80d4380d-b722-44c0-b497-3e917c60ef39
+		summarizeBy: sum
+		sourceColumn: total_orders_placed
+
+		annotation SummarizationSetBy = Automatic
+
+	column completed_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: f54b4ae0-a437-4d0a-9c10-efdfee19a7e6
+		summarizeBy: sum
+		sourceColumn: completed_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column pending_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f685dd7-9ec9-4444-a3e4-b04d5d695741
+		summarizeBy: sum
+		sourceColumn: pending_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: d9ea8051-dac7-4585-be96-91b939df6377
+		summarizeBy: sum
+		sourceColumn: cancelled_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column returned_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: fc552ba3-1cc0-4891-b95d-407bc343aaae
+		summarizeBy: sum
+		sourceColumn: returned_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_gross_spend
+		dataType: double
+		lineageTag: 82aafae3-e371-455e-bfac-2884142ed576
+		summarizeBy: sum
+		sourceColumn: total_gross_spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_net_spend
+		dataType: double
+		lineageTag: 336a496d-6bfa-4a7a-aee2-4655ccc44370
+		summarizeBy: sum
+		sourceColumn: total_net_spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pending_order_value
+		dataType: double
+		lineageTag: 0b4b5e95-a6fa-4c19-9d61-e0644c09dc07
+		summarizeBy: sum
+		sourceColumn: pending_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 17393c9e-085f-4d42-9f7c-c4c5e1c78296
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		variation Variation
+			isDefault
+			relationship: 0eb64173-a8f4-4436-b784-63f49e8bb0d5
+			defaultHierarchy: LocalDateTable_508ab6f6-f9ef-43d9-a0bb-ade0c9449fb7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c0fa2d7-ee02-4e8b-826e-2ad3ced0f71e
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+		variation Variation
+			isDefault
+			relationship: e2c5df59-9780-42cd-a708-f7963b426cf2
+			defaultHierarchy: LocalDateTable_9ad89c60-7f37-4a37-8083-7ae203dbbdfd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column avg_order_value
+		dataType: double
+		lineageTag: e774aaab-ef22-4186-8c1e-1fbc91e4ed9b
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_repeat_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f40ee206-4d51-4612-b774-370c2165b3d1
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer_analysis = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("awsregion=ap-south-1;s3outputlocation=s3://northstar-ecommerce-etl-pipeline/athena-results/;dsn=Amazon Athena", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "northstar_ecommerce", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "customer_analysis", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,23 @@
+relationship 9611076a-e527-4e50-8440-8182d5e08316
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customer_analysis.signup_date
+	toColumn: LocalDateTable_d2f77012-324a-4104-a7c1-3362e8e0f889.Date
+
+relationship 0eb64173-a8f4-4436-b784-63f49e8bb0d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customer_analysis.first_order_date
+	toColumn: LocalDateTable_508ab6f6-f9ef-43d9-a0bb-ade0c9449fb7.Date
+
+relationship e2c5df59-9780-42cd-a708-f7963b426cf2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customer_analysis.last_order_date
+	toColumn: LocalDateTable_9ad89c60-7f37-4a37-8083-7ae203dbbdfd.Date
+
+relationship 1cfcf23c-2f25-494e-b088-5da18102db41
+	joinOnDateBehavior: datePartOnly
+	fromColumn: sales_analysis.order_date
+	toColumn: LocalDateTable_832ace6f-301e-4b34-ae4a-540d3cff6c55.Date
+
+relationship AutoDetected_bcd3748e-56be-4926-8747-8e15d6b665e3
+	fromColumn: returns_analysis.product_id
+	toColumn: product_performance.product_id

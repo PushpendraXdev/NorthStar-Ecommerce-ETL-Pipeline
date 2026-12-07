@@ -1,0 +1,109 @@
+table payment_analysis
+	lineageTag: 3511e328-45e6-4b25-86b3-87e4344a5462
+
+	column payment_method
+		dataType: string
+		lineageTag: ac49ed5b-85d5-4a03-a249-7079aad729d9
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_status
+		dataType: string
+		lineageTag: 10db5da1-78ec-4dda-acb5-ffc69e29edef
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a9e5427f-ef91-460f-a335-84056ef46ea8
+		summarizeBy: sum
+		sourceColumn: transaction_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: b4b75957-0c59-42d1-8788-2d0ac77ed9b6
+		summarizeBy: sum
+		sourceColumn: distinct_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_amount
+		dataType: double
+		lineageTag: 356db3a4-947c-412c-be2c-d02c9c798085
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column successful_collected_amount
+		dataType: double
+		lineageTag: 116f6427-1606-46ae-97fe-cf0f4547cd40
+		summarizeBy: sum
+		sourceColumn: successful_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column failed_amount
+		dataType: double
+		lineageTag: 72bfe91b-8b07-4db3-9820-f26edaf262a0
+		summarizeBy: sum
+		sourceColumn: failed_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pending_amount
+		dataType: double
+		lineageTag: 5441c13a-ae7e-4222-bd41-096096061dcd
+		summarizeBy: sum
+		sourceColumn: pending_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refunded_payment_amount
+		dataType: double
+		lineageTag: bb6334dc-5d43-4454-8d36-264688b969c3
+		summarizeBy: sum
+		sourceColumn: refunded_payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_transaction_amount
+		dataType: double
+		lineageTag: 3a9735f1-51c3-4f57-bca3-7da51c71c418
+		summarizeBy: sum
+		sourceColumn: avg_transaction_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition payment_analysis = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("awsregion=ap-south-1;s3outputlocation=s3://northstar-ecommerce-etl-pipeline/athena-results/;dsn=Amazon Athena", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "northstar_ecommerce", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "payment_analysis", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,169 @@
+table sales_analysis
+	lineageTag: 857dd46c-d603-4f0b-8e8d-be1cf1f7daf1
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0930105c-efbe-4c55-a7d4-9c2e9bcda0bb
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: 1cfcf23c-2f25-494e-b088-5da18102db41
+			defaultHierarchy: LocalDateTable_832ace6f-301e-4b34-ae4a-540d3cff6c55.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_year_month
+		dataType: string
+		lineageTag: 93bc6601-de07-422f-9e5c-fca409fd0c64
+		summarizeBy: none
+		sourceColumn: order_year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_channel
+		dataType: string
+		lineageTag: bafcda9b-d694-474e-8556-c6ec528402ff
+		summarizeBy: none
+		sourceColumn: sales_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 919a0400-8cb4-4ff8-9d70-c1bb8748b0fa
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 82c8d88a-38c9-4ee1-af71-3f03e3a56121
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 55399b4d-77a6-4f0f-a1d3-943769ab5b03
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column pending_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f18da4b-b06f-47b9-97c5-34b9d67ffec0
+		summarizeBy: sum
+		sourceColumn: pending_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 0963a840-81c2-4c88-870a-706ce596f44d
+		summarizeBy: sum
+		sourceColumn: cancelled_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column returned_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 53f2f793-a33b-49c2-9b2c-eb3ffe53facf
+		summarizeBy: sum
+		sourceColumn: returned_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 58b3035c-aa06-49da-88fe-d09016dfc1e8
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales
+		dataType: double
+		lineageTag: c7b813a7-16eb-47c7-ba06-48cef0bbc97b
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_discounts
+		dataType: double
+		lineageTag: 6e52d0fa-2ed1-4ebe-92f2-55c45f689341
+		summarizeBy: sum
+		sourceColumn: total_discounts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_sales
+		dataType: double
+		lineageTag: a4d6efd8-4368-4f73-8013-81845b50644c
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pending_order_value
+		dataType: double
+		lineageTag: 4d3ad047-d3da-4562-8209-38da4a74f3c6
+		summarizeBy: sum
+		sourceColumn: pending_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cancelled_order_value
+		dataType: double
+		lineageTag: 59be5316-1e54-4f90-bf1d-66625ad5abb4
+		summarizeBy: sum
+		sourceColumn: cancelled_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column returned_order_value
+		dataType: double
+		lineageTag: 83dfd882-13a5-4f18-8e79-d9f4e2ac97f1
+		summarizeBy: sum
+		sourceColumn: returned_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition sales_analysis = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("awsregion=ap-south-1;s3outputlocation=s3://northstar-ecommerce-etl-pipeline/athena-results/;dsn=Amazon Athena", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "northstar_ecommerce", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "sales_analysis", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table

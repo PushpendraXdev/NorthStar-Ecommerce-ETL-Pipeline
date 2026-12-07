@@ -1,0 +1,86 @@
+table delivery_analysis
+	lineageTag: fde2fe2d-3b79-4bdc-8b9d-f5a169157b20
+
+	column shipping_state
+		dataType: string
+		lineageTag: 9a5ea3f3-1d1b-4012-bc27-90676db8959d
+		summarizeBy: none
+		sourceColumn: shipping_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 667fa60a-8df1-4a55-be60-26ec6f028bd0
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_status
+		dataType: string
+		lineageTag: 636e0672-08aa-4d25-8026-389fadaa2265
+		summarizeBy: none
+		sourceColumn: sla_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a42025ad-008f-48cb-aa4a-91d05bc17a25
+		summarizeBy: sum
+		sourceColumn: order_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_delivery_days
+		dataType: double
+		lineageTag: e8ecce55-ee71-43ed-b3e9-0c6b40913bd8
+		summarizeBy: sum
+		sourceColumn: avg_delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_delay_days
+		dataType: double
+		lineageTag: 9ea3042c-4108-4a76-bd78-0763d7f80729
+		summarizeBy: sum
+		sourceColumn: avg_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column on_time_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: a5315190-ca91-4362-b3c1-17302b4e81de
+		summarizeBy: sum
+		sourceColumn: on_time_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column delayed_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: ff531d82-353b-4f12-bb52-a060acb22d11
+		summarizeBy: sum
+		sourceColumn: delayed_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition delivery_analysis = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("awsregion=ap-south-1;s3outputlocation=s3://northstar-ecommerce-etl-pipeline/athena-results/;dsn=Amazon Athena", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "northstar_ecommerce", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "delivery_analysis", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table

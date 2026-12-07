@@ -97,18 +97,76 @@ output/
 
 Each dataset is saved as `data.parquet`.
 
+## AWS S3, Glue Data Catalog & Athena Workflow
+
+The seven transformed Parquet analytical outputs are published to **Amazon S3**, registered in the **AWS Glue Data Catalog** (`AwsDataCatalog`), and queried via **Amazon Athena**:
+
+```text
+PySpark Transformed Parquet Outputs (output/transformed/)
+       │
+       ▼
+Amazon S3 (Curated Analytical Datasets)
+       │
+       ▼
+AWS Glue & Glue Data Catalog
+  └─ Catalog: AwsDataCatalog
+  └─ Database / Schema: northstar_ecommerce (ap-south-1)
+       │
+       ▼
+Amazon Athena (SQL Query Engine)
+  └─ Query Results S3 Location:
+     s3://northstar-ecommerce-etl-pipeline/athena-results/
+       │
+       ▼ (Amazon Athena ODBC DSN)
+Power BI Semantic Model & Report (powerbi/)
+```
+
+### Modeled Athena Tables (`northstar_ecommerce`)
+
+All seven analytical datasets produced by the ETL pipeline are exposed in `AwsDataCatalog.northstar_ecommerce`: `sales_analysis`, `customer_analysis`, `product_performance`, `unmatched_product_analysis`, `payment_analysis`, `returns_analysis`, and `delivery_analysis`.
+
+## Power BI Report & Athena ODBC Connection
+
+The Power BI deliverables are stored in **Power BI Project (PBIP)** format under `powerbi/` so report definitions, semantic model schemas, and Power Query sources stay version-controlled without committing cached data (`.pbi/cache.abf`) or local user bindings (`.pbi/localSettings.json`).
+
+### Deliverables Included
+
+- **`powerbi/level11.pbip`** – Power BI Project entry point referencing `level11.Report`.
+- **`powerbi/level11.Report/`** – PBIR report definition (`definition/report.json`, `Fluent2-CY26SU11` base theme) referencing `../level11.SemanticModel`. The current report (`Page 1`) contains **one KPI visual: Total Net Sales** (`Sum(sales_analysis.net_sales)`).
+- **`powerbi/level11.SemanticModel/`** – TMDL semantic model (`compatibilityLevel: 1606`, `en-US` culture) importing all seven Athena analytical tables, Power BI auto date hierarchy tables, and the `returns_analysis.product_id` → `product_performance.product_id` relationship.
+
+### Athena ODBC Connection
+
+Each table partition in `powerbi/level11.SemanticModel/definition/tables/*.tmdl` connects in **Import** mode through `Odbc.DataSource` using the local **Amazon Athena** ODBC DSN:
+
+```powerquery
+Source = Odbc.DataSource(
+    "awsregion=ap-south-1;s3outputlocation=s3://northstar-ecommerce-etl-pipeline/athena-results/;dsn=Amazon Athena",
+    [HierarchicalNavigation = true]
+)
+```
+
+- **ODBC DSN:** `Amazon Athena`
+- **AWS Region:** `ap-south-1`
+- **S3 Output Location:** `s3://northstar-ecommerce-etl-pipeline/athena-results/`
+- **Catalog / Schema:** `AwsDataCatalog` / `northstar_ecommerce`
+- **Credentials:** Resolved locally through the configured ODBC DSN and AWS IAM credentials (no credentials or secrets are stored in the repository).
+
 ## Technology Stack
 
 - **Language:** Python
 - **Data Processing:** PySpark
 - **Data Storage Format:** Apache Parquet
 - **Local Parquet Writer:** Pandas and PyArrow
+- **Cloud Data & Query Layer:** Amazon S3, AWS Glue, AWS Glue Data Catalog, Amazon Athena
+- **BI & Semantic Modeling:** Power BI Desktop (PBIP / PBIR / TMDL)
+- **Connectivity:** Amazon Athena ODBC Driver
 - **Development Environment:** Visual Studio Code
 
 ## Project Structure
 
 ```text
-NorthStar_Commerce_Hackathon/
+NorthStar-Commerce-ETL-Pipeline/
 ├── data/
 │   ├── raw/
 │   │   ├── customers.csv
@@ -123,6 +181,10 @@ NorthStar_Commerce_Hackathon/
 │       ├── cleaning.py
 │       ├── transformations.py
 │       └── main.py
+├── powerbi/
+│   ├── level11.pbip                  # Power BI Project entry point
+│   ├── level11.Report/               # PBIR report definition (1 KPI visual: Total Net Sales)
+│   └── level11.SemanticModel/        # TMDL semantic model & Athena ODBC queries
 ├── output/                 # Generated locally; excluded from Git
 ├── .gitignore
 ├── requirements.txt
@@ -138,8 +200,8 @@ NorthStar_Commerce_Hackathon/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd NorthStar_Commerce_Hackathon
+git clone https://github.com/PushpendraXdev/NorthStar-Commerce-ETL-Pipeline.git
+cd NorthStar-Commerce-ETL-Pipeline
 ```
 
 ### 2. Install dependencies
@@ -158,12 +220,19 @@ python data/src/main.py
 
 Generated Parquet outputs will be saved in the `output/` directory.
 
+### 4. Open and refresh the Power BI project
+
+**Prerequisites:**
+- **Power BI Desktop** (with PBIP / TMDL / PBIR project support)
+- **Amazon Athena ODBC Driver** installed and configured with a DSN named `Amazon Athena`
+- **AWS IAM permissions** to query `AwsDataCatalog.northstar_ecommerce` in `ap-south-1` and read/write Athena query results in `s3://northstar-ecommerce-etl-pipeline/athena-results/`
+
+1. Open `powerbi/level11.pbip` in Power BI Desktop.
+2. Select **Refresh** to load the seven modeled tables from Amazon Athena via the `Amazon Athena` ODBC DSN.
+
 ## Future Improvements
 
-- Store processed Parquet datasets in Amazon S3.
-- Integrate AWS Glue Data Catalog.
-- Query processed datasets using Amazon Athena.
-- Build an interactive Power BI dashboard.
+- Expand the Power BI report with additional visuals and pages across the seven modeled Athena tables.
 - Automate the ETL workflow in the cloud.
 
 ---

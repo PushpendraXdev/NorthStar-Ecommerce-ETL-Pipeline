@@ -1,0 +1,88 @@
+table unmatched_product_analysis
+	lineageTag: 6665fb6d-0048-4940-9f95-1589c7034c93
+
+	column product_id
+		dataType: string
+		lineageTag: cbc532d6-7095-44ad-8ebe-3502481ffdc5
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unmatched_lines
+		dataType: int64
+		formatString: 0
+		lineageTag: 21e76888-62f3-42e5-95a5-c30fcbeb62a1
+		summarizeBy: sum
+		sourceColumn: unmatched_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column affected_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 5414df39-c767-4ba8-807d-ab997406d992
+		summarizeBy: sum
+		sourceColumn: affected_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column unmatched_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 552c59d1-df42-422d-894d-25e6a89dfc8d
+		summarizeBy: sum
+		sourceColumn: unmatched_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column unmatched_gross_amount
+		dataType: double
+		lineageTag: a0726c3e-ea09-43ca-81f5-745f20b235dc
+		summarizeBy: sum
+		sourceColumn: unmatched_gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unmatched_discount
+		dataType: double
+		lineageTag: 4352103f-17c9-4ac5-8af2-ac46435bb4df
+		summarizeBy: sum
+		sourceColumn: unmatched_discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unmatched_net_revenue
+		dataType: double
+		lineageTag: bb0eb74b-b9a5-42ec-a659-334b35cb6090
+		summarizeBy: sum
+		sourceColumn: unmatched_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mapping_status
+		dataType: string
+		lineageTag: 644a1007-5d42-4ab1-83e3-2eacbb87f8f2
+		summarizeBy: none
+		sourceColumn: mapping_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition unmatched_product_analysis = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("awsregion=ap-south-1;s3outputlocation=s3://northstar-ecommerce-etl-pipeline/athena-results/;dsn=Amazon Athena", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "northstar_ecommerce", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "unmatched_product_analysis", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
